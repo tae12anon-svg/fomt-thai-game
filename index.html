@@ -163,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 // แก้ข้อมูลเกมตรงนี้ เพิ่มเกมใหม่ได้ทีละรายการ
-const GAME={name:"Harvest Moon: Friends of Mineral Town",region:"USA",code:"A4NE",size:8388608,crc:0x8E923168,patch:"patches/fomt-thai.bps",version:"v0.16",out:"Harvest Moon FoMT (ภาษาไทย).gba"};
+const GAME={name:"Harvest Moon: Friends of Mineral Town",region:"USA",code:"A4NE",size:8388608,crc:0x8E923168,patch:"patches/fomt-thai.bps",version:"v0.16",out:"HarvestMoon_FoMT_TH.gba"};
 
 const $=id=>document.getElementById(id);
 const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
@@ -268,7 +268,7 @@ async function save(data){
     try{await downloads.save({filename:GAME.out.replace(/\.gba$/,".zip"),data:zip(GAME.out,data)});return"saved"}
     catch(e){if(e&&e.code==="declined")return"declined";}
   }
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=GAME.out;document.body.append(a);a.click();a.remove();
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=GAME.out;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);return"saved";
 }
 
@@ -280,7 +280,7 @@ $("go").addEventListener("click",async()=>{
     const out=isB?applyBPS(rom,p.data):applyIPS(rom,p.data);
     step("patch","done");fill(.8);step("save","run");say(`แปลงเสร็จ (${mb(out.length)}) กำลังบันทึก…`);await tick();
     const r=await save(out);
-    if(r==="saved"){step("save","done");fill(1);$("labt").textContent="ภาษาไทย ✓";say(downloads?"บันทึกแล้ว ไฟล์ .zip มีเกมภาษาไทยอยู่ข้างใน แตกไฟล์แล้วเปิดด้วย emulator ได้เลย":"บันทึกแล้ว เปิดไฟล์ด้วย emulator GBA ได้เลย")}
+    if(r==="saved"){step("save","done");fill(1);$("labt").textContent="ภาษาไทย ✓";say(downloads?"บันทึกแล้ว ไฟล์ .zip มีเกมภาษาไทยอยู่ข้างใน แตกไฟล์แล้วเปิดด้วย emulator ได้เลย":"บันทึกแล้ว ได้ไฟล์ "+GAME.out+" ในโฟลเดอร์ดาวน์โหลด เปิดด้วย emulator GBA ได้เลย (ถ้าชื่อไฟล์ลงท้ายด้วย .txt หรือ .bin ให้เปลี่ยนชื่อเป็น .gba)")}
     else{step("save","");say("ยกเลิกการบันทึก กดปุ่มอีกครั้งเพื่อบันทึก")}
   }catch(e){step("patch","bad");fill(.15);say(e.message||"เกิดข้อผิดพลาด",1)}
   $("go").disabled=false;
