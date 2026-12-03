@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro Game ไทย TH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for players, friendly, clear, trustworthy
+   IDEA a game cartridge getting a new Thai label stuck on it
+   PICTURE large cartridge drawing whose label fills with green as the patch runs
+   COLOUR meadow green ground band, cream-white card, tomato accent; night farm in dark
+   TYPE Mitr display + IBM Plex Sans Thai text
+   LAYOUT laptop: cartridge left, steps right in one band; phone: title, cartridge, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d16);--ink:light-dark(#17221b,#eef5ef);--mute:light-dark(#4d5d52,#a9bcae);--field:light-dark(#3c8c3f,#1d4a2b);--field2:light-dark(#2f7533,#163a22);--sky:light-dark(#dff2fb,#14283a);--card:light-dark(#ffffff,#16271d);--line:light-dark(#d6e2d8,#2c4234);--acc:light-dark(#d9482b,#ff7a5c);--ok:light-dark(#2d7a32,#7ed98a);--warn:light-dark(#b3261e,#ff8f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+header.top{background:var(--field);color:#fff;padding:14px max(5vw,16px)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Mitr,sans-serif;font-size:20px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;opacity:.9}
+.top nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(var(--sky) 0 62%,var(--field) 62%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.cart{position:relative}
+.cart svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 0 rgba(0,0,0,.12))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.panel h1{font-size:clamp(28px,4vw,42px)}
+.game{color:var(--mute);margin:6px 0 18px}
+.game b{color:var(--ink)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--field);border-radius:14px;padding:22px 16px;cursor:pointer;min-height:124px;transition:background .2s}
+.drop:hover,.drop.over{background:color-mix(in srgb,var(--field) 10%,transparent)}
+.drop:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.drop strong{font-size:18px}
+.drop small{color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;color:var(--mute)}
+.steps li i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.steps li.bad{color:var(--warn)}.steps li.bad i{border-color:var(--warn)}
+.steps li.run i{border-color:var(--acc);color:var(--acc)}
+.msg{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--field) 10%,transparent);font-size:15px}
+.msg.err{background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn)}
+.msg:empty{display:none}
+button.go{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 18px Mitr,sans-serif;cursor:pointer}
+button.go:disabled{opacity:.45;cursor:not-allowed}
+button.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.lower{background:var(--field);color:#fff}
+.lower .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.lower h2{font-size:22px;margin-bottom:8px}
+.lower p{margin:0;opacity:.95}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.faq h2{font-size:clamp(26px,3vw,34px);grid-column:1/-1}
+.faq h3{font-size:18px;margin-bottom:6px}
+.faq p{margin:0;color:var(--mute)}
+.faq table{width:100%;border-collapse:collapse;font-size:15px}
+.faq td{padding:6px 0;border-bottom:1px solid var(--line)}
+.faq td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.dev{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.dev summary{cursor:pointer;font-weight:600}
+details.dev label{display:block;margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(var(--sky) 0 30%,var(--field) 30%)}.cart{max-width:340px;margin:0 auto}.lower .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#fill{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Retro Game ไทย TH</span><nav><a href="#how">วิธีใช้</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#support">สนับสนุน</a></nav></div></header>
+
+<section class="hero band"><div class="wrap">
+  <div class="cart" aria-hidden="true">
+    <svg viewBox="0 0 320 300">
+      <defs><clipPath id="lab"><rect x="52" y="78" width="216" height="150" rx="10"/></clipPath></defs>
+      <path d="M30 40 Q30 20 50 20 H270 Q290 20 290 40 V280 H30 Z" fill="#5b5f6b"/>
+      <path d="M30 40 Q30 20 50 20 H270 Q290 20 290 40 V52 H30 Z" fill="#747987"/>
+      <rect x="30" y="258" width="260" height="22" fill="#474a54"/>
+      <g fill="#c9a43a"><rect x="60" y="266" width="10" height="14"/><rect x="78" y="266" width="10" height="14"/><rect x="96" y="266" width="10" height="14"/><rect x="114" y="266" width="10" height="14"/><rect x="132" y="266" width="10" height="14"/><rect x="150" y="266" width="10" height="14"/><rect x="168" y="266" width="10" height="14"/><rect x="186" y="266" width="10" height="14"/><rect x="204" y="266" width="10" height="14"/><rect x="222" y="266" width="10" height="14"/><rect x="240" y="266" width="10" height="14"/></g>
+      <rect x="52" y="78" width="216" height="150" rx="10" fill="#e9e4d4"/>
+      <g clip-path="url(#lab)">
+        <rect id="fill" x="52" y="78" width="0" height="150" fill="#3c8c3f" style="transition:width .5s ease"/>
+        <rect x="52" y="78" width="216" height="70" fill="#8fd3f4" opacity=".55"/>
+        <circle cx="228" cy="104" r="16" fill="#ffd34d"/>
+        <path d="M52 170 Q110 140 170 168 T268 160 V228 H52 Z" fill="#6cb352"/>
+        <path d="M52 192 Q130 170 200 192 T268 188 V228 H52 Z" fill="#4f9a3f"/>
+        <rect x="88" y="150" width="40" height="30" fill="#c8513a"/><path d="M84 152 L108 134 L132 152 Z" fill="#8e2f22"/><rect x="102" y="164" width="12" height="16" fill="#f3e3c1"/>
+      </g>
+      <text x="160" y="214" text-anchor="middle" font-family="Mitr,sans-serif" font-size="26" fill="#fff" stroke="#24452a" stroke-width="5" paint-order="stroke" id="labt">ภาษาไทย</text>
+      <text x="160" y="66" text-anchor="middle" font-family="Mitr,sans-serif" font-size="13" fill="#e8e8ef">GBA</text>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <h1>แปลงเกมเป็นภาษาไทย</h1>
+    <p class="game">เกม: <b id="gname"></b> · แพตช์ <span id="gver"></span></p>
+    <label class="drop" id="drop" tabindex="0">
+      <strong>เลือกไฟล์เกม (.gba) ของคุณ</strong>
+      <small>หรือลากไฟล์มาวางที่นี่ · ไฟล์อยู่ในเครื่องคุณเท่านั้น ไม่ถูกอัปโหลด</small>
+      <input type="file" id="rom" accept=".gba,.bin" hidden>
+    </label>
+    <ol class="steps" id="steps">
+      <li data-s="pick"><i>1</i><span>เลือกไฟล์เกม</span></li>
+      <li data-s="check"><i>2</i><span>ตรวจว่าเป็นเวอร์ชันที่ถูกต้อง</span></li>
+      <li data-s="patch"><i>3</i><span>ใส่แพตช์ภาษาไทย</span></li>
+      <li data-s="save"><i>4</i><span>บันทึกไฟล์เกมภาษาไทย</span></li>
+    </ol>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <button class="go" id="go" disabled>แปลงเป็นภาษาไทย</button>
+    <p class="note">ต้องใช้ไฟล์จากตลับเกมที่คุณเป็นเจ้าของ เว็บนี้ไม่แจกไฟล์เกม</p>
+  </div>
+</div></section>
+
+<section class="lower band" id="how"><div class="wrap">
+  <div><h2>1. เตรียมไฟล์เกม</h2><p>ดึงไฟล์ (dump) จากตลับเกมของคุณเอง ต้องเป็นเวอร์ชันอเมริกา (USA) ขนาด 8 MB</p></div>
+  <div><h2>2. แปลงในหน้านี้</h2><p>เลือกไฟล์ เว็บจะตรวจเวอร์ชันแล้วใส่ภาษาไทยให้ในเบราว์เซอร์ของคุณ ใช้เวลาไม่กี่วินาที</p></div>
+  <div><h2>3. เปิดเล่น</h2><p>เปิดไฟล์ที่ได้ด้วย emulator GBA ตัวไหนก็ได้ บนมือถือหรือคอม ไฟล์เซฟเดิมใช้ต่อได้</p></div>
+</div></section>
+
+<section class="faq band" id="faq"><div class="wrap">
+  <h2>คำถามที่พบบ่อย</h2>
+  <div><h3>ขึ้นว่า "ไฟล์ไม่ตรงเวอร์ชัน"</h3><p>แพตช์ทำมาสำหรับเวอร์ชัน USA เท่านั้น ไฟล์โซนยุโรป ญี่ปุ่น หรือไฟล์ที่เคยแก้ไขแล้วจะใช้ไม่ได้ ตรวจเทียบกับข้อมูลด้านขวา</p></div>
+  <div><table><tbody id="spec"></tbody></table></div>
+  <div><h3>ไฟล์เกมของฉันถูกส่งไปที่ไหนไหม</h3><p>ไม่ครับ ทุกขั้นตอนทำในเบราว์เซอร์บนเครื่องคุณ ปิดเน็ตหลังเปิดหน้านี้แล้วก็ยังแปลงได้</p></div>
+  <div><h3>แพตช์ฟรีไหม</h3><p>ฟรีทุกคน ไม่มีการขาย การสนับสนุนเป็นความสมัครใจเพื่อเป็นกำลังใจให้ทีมเท่านั้น</p></div>
+  <div id="support"><h3>อยากสนับสนุนทีม</h3><p>ดูช่องทางสนับสนุนได้ที่โพสต์ปักหมุดในเพจ Facebook "Retro Game ไทย TH" เป็นความสมัครใจล้วนๆ ทุกคนได้แพตช์เหมือนกัน</p></div>
+  <div><h3>เจอคำแปลผิดหรือบั๊ก</h3><p>แจ้งทีมได้ที่เพจ Facebook พร้อมภาพหน้าจอและบอกว่าเจอตรงไหนของเกม</p></div>
+  <details class="dev"><summary>สำหรับทีมงาน: ทดสอบด้วยไฟล์แพตช์ (.ips / .bps)</summary>
+    <p class="note">ใช้ตอนเว็บยังไม่มีไฟล์แพตช์ฝังไว้ หรือทดสอบเวอร์ชันใหม่ก่อนอัปขึ้นเว็บ</p>
+    <label>ไฟล์แพตช์: <input type="file" id="devpatch" accept=".ips,.bps"></label>
+  </details>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>© Retro Game ไทย TH · ฟอนต์ในเกม Noto Sans Thai (SIL OFL)</span><span>งานแปลโดยแฟนเกม ไม่เกี่ยวข้องกับเจ้าของลิขสิทธิ์เกม</span></div></footer>
+
+<script>
+{
+// แก้ข้อมูลเกมตรงนี้ เพิ่มเกมใหม่ได้ทีละรายการ
+const GAME={name:"Harvest Moon: Friends of Mineral Town",region:"USA",code:"A4NE",size:8388608,crc:0x8E923168,patch:"patches/fomt-thai.bps",version:"v0.8",out:"Harvest Moon FoMT (ภาษาไทย).gba"};
+
+const $=id=>document.getElementById(id);
+const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+const crc32=(u,s=0,e=u.length)=>{let c=0xFFFFFFFF;for(let i=s;i<e;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const hex=n=>n.toString(16).toUpperCase().padStart(8,"0");
+const mb=b=>(b/1048576).toFixed(b%1048576?2:0)+" MB";
+const tick=()=>new Promise(r=>setTimeout(r,20));
+
+$("gname").textContent=GAME.name+" ("+GAME.region+")";$("gver").textContent=GAME.version;
+$("spec").innerHTML=[["เวอร์ชัน",GAME.region],["รหัสเกม",GAME.code],["ขนาด",mb(GAME.size)],["CRC32",hex(GAME.crc)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+
+let rom=null,devPatch=null,downloads=null;
+const step=(s,st)=>{const li=document.querySelector(`[data-s="${s}"]`);li.className=st||""};
+const reset=()=>["pick","check","patch","save"].forEach(s=>step(s,""));
+const say=(t,err)=>{const m=$("msg");m.textContent=t;m.className="msg"+(err?" err":"")};
+const fill=p=>{$("fill").setAttribute("width",String(216*p))};
+
+function applyIPS(src,p){
+  const tag=String.fromCharCode(...p.subarray(0,5));if(tag!=="PATCH")throw new Error("ไฟล์ IPS ไม่ถูกต้อง");
+  let out=new Uint8Array(src),i=5,len=src.length;
+  const grow=n=>{if(n>out.length){const b=new Uint8Array(Math.max(n,out.length*2));b.set(out);out=b}if(n>len)len=n};
+  while(i+3<=p.length){
+    const off=p[i]<<16|p[i+1]<<8|p[i+2];
+    if(off===0x454F46&&(i+3===p.length||i+6===p.length)){if(i+6===p.length){len=p[i+3]<<16|p[i+4]<<8|p[i+5]}break}
+    i+=3;let sz=p[i]<<8|p[i+1];i+=2;
+    if(sz){grow(off+sz);out.set(p.subarray(i,i+sz),off);i+=sz}
+    else{sz=p[i]<<8|p[i+1];const v=p[i+2];i+=3;grow(off+sz);out.fill(v,off,off+sz)}
+  }
+  return out.slice(0,len);
+}
+
+function applyBPS(src,p){
+  if(String.fromCharCode(...p.subarray(0,4))!=="BPS1")throw new Error("ไฟล์ BPS ไม่ถูกต้อง");
+  let i=4;const rd=()=>{let d=0,s=1;for(;;){const x=p[i++];d+=(x&127)*s;if(x&128)break;s*=128;d+=s}return d};
+  const sSize=rd(),tSize=rd(),meta=rd();i+=meta;
+  const end=p.length-12,dv=new DataView(p.buffer,p.byteOffset,p.byteLength);
+  if(src.length!==sSize)throw new Error("ขนาดไฟล์เกมไม่ตรงกับแพตช์");
+  if(crc32(p,0,p.length-4)!==dv.getUint32(p.length-4,true))throw new Error("ไฟล์แพตช์เสียหาย");
+  const t=new Uint8Array(tSize);let o=0,sr=0,tr=0;
+  while(i<end){
+    const d=rd(),cmd=d&3,n=(d>>>2)+1;
+    if(cmd===0){t.set(src.subarray(o,o+n),o);o+=n}
+    else if(cmd===1){t.set(p.subarray(i,i+n),o);i+=n;o+=n}
+    else{const v=rd(),off=(v&1?-1:1)*Math.floor(v/2);
+      if(cmd===2){sr+=off;t.set(src.subarray(sr,sr+n),o);sr+=n;o+=n}
+      else{tr+=off;for(let k=0;k<n;k++)t[o++]=t[tr++]}}
+  }
+  if(crc32(t)!==dv.getUint32(end+4,true))throw new Error("ผลลัพธ์ไม่ตรงตามแพตช์ ลองใหม่อีกครั้ง");
+  return t;
+}
+
+function zip(name,data){
+  const nb=new TextEncoder().encode(name),c=crc32(data),n=data.length;
+  const h=new Uint8Array(30+nb.length),hv=new DataView(h.buffer);
+  hv.setUint32(0,0x04034b50,true);hv.setUint16(4,20,true);hv.setUint16(6,0x0800,true);hv.setUint32(14,c,true);hv.setUint32(18,n,true);hv.setUint32(22,n,true);hv.setUint16(26,nb.length,true);h.set(nb,30);
+  const cd=new Uint8Array(46+nb.length),cv=new DataView(cd.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint32(16,c,true);cv.setUint32(20,n,true);cv.setUint32(24,n,true);cv.setUint16(28,nb.length,true);cd.set(nb,46);
+  const e=new Uint8Array(22),ev=new DataView(e.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,1,true);ev.setUint16(10,1,true);ev.setUint32(12,cd.length,true);ev.setUint32(16,h.length+n,true);
+  return new Blob([h,data,cd,e]);
+}
+
+async function check(file){
+  reset();fill(0);step("pick","done");step("check","run");say("กำลังตรวจไฟล์…");$("go").disabled=true;rom=null;
+  const u=new Uint8Array(await file.arrayBuffer());await tick();
+  const code=String.fromCharCode(...u.subarray(0xAC,0xB0)),c=crc32(u);
+  if(c===GAME.crc){rom=u;step("check","done");fill(.15);say(`ไฟล์ถูกต้อง: ${GAME.name} (${GAME.region}) พร้อมแปลงแล้ว`);$("go").disabled=false;return}
+  step("check","bad");
+  if(code===GAME.code)say(`เป็นเกมนี้แต่ไฟล์ไม่ตรงเวอร์ชัน (CRC32 ${hex(c)}) อาจเป็นไฟล์ที่เคยแก้ไขหรือแพตช์มาแล้ว ต้องใช้ไฟล์ต้นฉบับ ${hex(GAME.crc)}`,1);
+  else if(/^A4N/.test(code))say(`เป็นเกมนี้แต่คนละโซน (รหัส ${code}) แพตช์รองรับเฉพาะเวอร์ชัน ${GAME.region} (${GAME.code})`,1);
+  else say(`ไฟล์นี้ไม่ใช่ ${GAME.name} (รหัสเกม ${code.replace(/[^\x20-\x7E]/g,"?")}, ขนาด ${mb(u.length)})`,1);
+}
+
+async function getPatch(){
+  if(devPatch)return devPatch;
+  const r=await fetch(GAME.patch);if(!r.ok)throw new Error("nopatch");
+  // .b64.txt = แพตช์แบบ base64 (ใช้บน claude.ai) ถ้าโฮสต์เองใช้ไฟล์ .bps ตรงๆ ได้เลย
+  if(/\.b64\.txt$/.test(GAME.patch)){const s=atob((await r.text()).trim()),u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k);return{name:GAME.patch,data:u}}
+  return{name:GAME.patch,data:new Uint8Array(await r.arrayBuffer())};
+}
+
+async function save(data){
+  if(downloads){
+    try{await downloads.save({filename:GAME.out.replace(/\.gba$/,".zip"),data:zip(GAME.out,data)});return"saved"}
+    catch(e){if(e&&e.code==="declined")return"declined";}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=GAME.out;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);return"saved";
+}
+
+$("go").addEventListener("click",async()=>{
+  if(!rom)return;$("go").disabled=true;step("patch","run");say("กำลังใส่แพตช์ภาษาไทย…");fill(.4);await tick();
+  try{
+    let p;try{p=await getPatch()}catch(e){step("patch","bad");fill(.15);say("หน้านี้ยังไม่มีไฟล์แพตช์ฝังไว้ (หน้าตัวอย่าง) ทีมงานทดสอบได้โดยเลือกไฟล์แพตช์ในหัวข้อ \"สำหรับทีมงาน\" ด้านล่าง",1);$("go").disabled=false;return}
+    const isB=String.fromCharCode(...p.data.subarray(0,4))==="BPS1";
+    const out=isB?applyBPS(rom,p.data):applyIPS(rom,p.data);
+    step("patch","done");fill(.8);step("save","run");say(`แปลงเสร็จ (${mb(out.length)}) กำลังบันทึก…`);await tick();
+    const r=await save(out);
+    if(r==="saved"){step("save","done");fill(1);$("labt").textContent="ภาษาไทย ✓";say(downloads?"บันทึกแล้ว ไฟล์ .zip มีเกมภาษาไทยอยู่ข้างใน แตกไฟล์แล้วเปิดด้วย emulator ได้เลย":"บันทึกแล้ว เปิดไฟล์ด้วย emulator GBA ได้เลย")}
+    else{step("save","");say("ยกเลิกการบันทึก กดปุ่มอีกครั้งเพื่อบันทึก")}
+  }catch(e){step("patch","bad");fill(.15);say(e.message||"เกิดข้อผิดพลาด",1)}
+  $("go").disabled=false;
+});
+
+const drop=$("drop");
+$("rom").addEventListener("change",e=>{const f=e.target.files[0];if(f)check(f)});
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("rom").click()}});
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)check(f)});
+$("devpatch").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;devPatch={name:f.name,data:new Uint8Array(await f.arrayBuffer())};say(`ใช้แพตช์ทดสอบ: ${f.name}`)});
+
+window.claude?.use?.("downloads").then(d=>{downloads=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>
