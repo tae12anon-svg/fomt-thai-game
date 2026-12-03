@@ -35,6 +35,15 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;g
 .panel h1{font-size:clamp(28px,4vw,42px)}
 .game{color:var(--mute);margin:6px 0 18px}
 .game b{color:var(--ink)}
+.done{color:var(--ok);font-weight:600}
+.cover{background:var(--sky)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 40px}
+.cover h2{font-size:clamp(26px,3vw,34px);grid-column:1/-1}
+.cover ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.cover h3{font-size:18px;margin-bottom:8px}
+.cover p{margin:0 0 10px;color:var(--mute)}
+.cover a{color:var(--acc)}
+@media(max-width:760px){.cover .wrap{grid-template-columns:minmax(0,1fr)}}
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--field);border-radius:14px;padding:22px 16px;cursor:pointer;min-height:124px;transition:background .2s}
 .drop:hover,.drop.over{background:color-mix(in srgb,var(--field) 10%,transparent)}
 .drop:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -74,7 +83,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="brand">Retro Game ไทย TH</span><nav><a href="#how">วิธีใช้</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#support">สนับสนุน</a></nav></div></header>
+<header class="top"><div class="wrap"><span class="brand">Retro Game ไทย TH</span><nav><a href="#how">วิธีใช้</a><a href="#cover">แปลอะไรบ้าง</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#support">สนับสนุน</a></nav></div></header>
 
 <section class="hero band"><div class="wrap">
   <div class="cart" aria-hidden="true">
@@ -100,11 +109,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <div class="panel">
     <h1>แปลงเกมเป็นภาษาไทย</h1>
-    <p class="game">เกม: <b id="gname"></b> · แพตช์ <span id="gver"></span></p>
+    <p class="game">เกม: <b id="gname"></b> · แพตช์ <span id="gver"></span> · <span class="done">แปลเกือบครบทั้งเกม</span></p>
     <label class="drop" id="drop" tabindex="0">
-      <strong>เลือกไฟล์เกม (.gba) ของคุณ</strong>
+      <strong>เลือกไฟล์เกม (.gba หรือ .zip) ของคุณ</strong>
       <small>หรือลากไฟล์มาวางที่นี่ · ไฟล์อยู่ในเครื่องคุณเท่านั้น ไม่ถูกอัปโหลด</small>
-      <input type="file" id="rom" accept=".gba,.bin" hidden>
+      <input type="file" id="rom" accept=".gba,.zip,.bin" hidden>
     </label>
     <ol class="steps" id="steps">
       <li data-s="pick"><i>1</i><span>เลือกไฟล์เกม</span></li>
@@ -119,9 +128,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="lower band" id="how"><div class="wrap">
-  <div><h2>1. เตรียมไฟล์เกม</h2><p>ดึงไฟล์ (dump) จากตลับเกมของคุณเอง ต้องเป็นเวอร์ชันอเมริกา (USA) ขนาด 8 MB</p></div>
+  <div><h2>1. เตรียมไฟล์เกม</h2><p>ดึงไฟล์ (dump) จากตลับเกมของคุณเอง ต้องเป็นเวอร์ชันอเมริกา (USA) ขนาด 8 MB จะเป็นไฟล์ .gba หรือ .zip ก็ได้</p></div>
   <div><h2>2. แปลงในหน้านี้</h2><p>เลือกไฟล์ เว็บจะตรวจเวอร์ชันแล้วใส่ภาษาไทยให้ในเบราว์เซอร์ของคุณ ใช้เวลาไม่กี่วินาที</p></div>
-  <div><h2>3. เปิดเล่น</h2><p>เปิดไฟล์ที่ได้ด้วย emulator GBA ตัวไหนก็ได้ บนมือถือหรือคอม ไฟล์เซฟเดิมใช้ต่อได้</p></div>
+  <div><h2>3. เปิดเล่น</h2><p>เปิดไฟล์ที่ได้ด้วย emulator GBA ตัวไหนก็ได้ บนมือถือหรือคอม แนะนำให้เริ่มเกมใหม่ จะได้เห็นภาษาไทยตั้งแต่ฉากเปิดเกม</p></div>
+</div></section>
+
+<section class="cover band" id="cover"><div class="wrap">
+  <h2>แปลอะไรไปบ้าง</h2>
+  <p style="grid-column:1/-1;margin:0">เวอร์ชันนี้แปลเกือบครบทั้งเกมแล้ว ถ้าเจอจุดที่ยังเป็นอังกฤษหรือแปลแปลกๆ แจ้งทีมได้ที่เพจ จะเก็บตกในเวอร์ชันถัดไป</p>
+  <div><ul>
+    <li>ฉากเปิดเกม หน้าตั้งชื่อ เมนูทั้งหมด ชื่อและคำอธิบายไอเทมทุกชิ้น</li>
+    <li>บทพูดชาวเมืองทุกคน รวมสาวๆ ทั้ง 5 คนและคู่แข่งหัวใจ</li>
+    <li>อีเวนต์หัวใจ ขอแต่งงาน งานแต่ง ลูก และแต่งงานกับเทพธิดา</li>
+    <li>เทศกาลทุกงานตลอดปี แข่งม้า จานร่อน ทำอาหาร มินิเกม</li>
+    <li>ภูตเก็บเกี่ยวทั้ง 7 ตัว ร้านค้าทุกร้าน ป้าย และกระดานประกาศ</li>
+    <li>รายการทีวีทุกช่อง ละครและการ์ตูนครบทุกตอน หนังสือในห้องสมุด จดหมาย และ ส.ค.ส.</li>
+  </ul></div>
+  <div><h3>ที่ยังเป็นภาษาอังกฤษ</h3><p>โลโก้หน้าแรก ตัวเลขวันและเวลามุมจอ ชื่อเรื่องบนแถบหัวหนังสือและหน้าคู่มือ (ส่วนนี้ของเกมแสดงอักษรไทยไม่ได้) และเครดิตท้ายเกม</p>
+  <h3>ถนัดใช้โปรแกรมแพตช์เอง</h3><p>โหลดไฟล์แพตช์ <a href="patches/fomt-thai.bps" download="FoMT_Thai_v0.16.bps">FoMT_Thai_v0.16.bps</a> ไปใช้กับ Floating IPS หรือ Rom Patcher JS ได้ หรือตั้งชื่อให้ตรงกับไฟล์เกมแล้ววางไว้โฟลเดอร์เดียวกันสำหรับ mGBA และ RetroArch</p></div>
 </div></section>
 
 <section class="faq band" id="faq"><div class="wrap">
@@ -132,10 +156,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div><h3>แพตช์ฟรีไหม</h3><p>ฟรีทุกคน ไม่มีการขาย การสนับสนุนเป็นความสมัครใจเพื่อเป็นกำลังใจให้ทีมเท่านั้น</p></div>
   <div id="support"><h3>อยากสนับสนุนทีม</h3><p>ดูช่องทางสนับสนุนได้ที่โพสต์ปักหมุดในเพจ Facebook "Retro Game ไทย TH" เป็นความสมัครใจล้วนๆ ทุกคนได้แพตช์เหมือนกัน</p></div>
   <div><h3>เจอคำแปลผิดหรือบั๊ก</h3><p>แจ้งทีมได้ที่เพจ Facebook พร้อมภาพหน้าจอและบอกว่าเจอตรงไหนของเกม</p></div>
-  <details class="dev"><summary>สำหรับทีมงาน: ทดสอบด้วยไฟล์แพตช์ (.ips / .bps)</summary>
-    <p class="note">ใช้ตอนเว็บยังไม่มีไฟล์แพตช์ฝังไว้ หรือทดสอบเวอร์ชันใหม่ก่อนอัปขึ้นเว็บ</p>
-    <label>ไฟล์แพตช์: <input type="file" id="devpatch" accept=".ips,.bps"></label>
-  </details>
 </div></section>
 
 <footer class="band"><div class="wrap"><span>© Retro Game ไทย TH · ฟอนต์ในเกม Noto Sans Thai (SIL OFL)</span><span>งานแปลโดยแฟนเกม ไม่เกี่ยวข้องกับเจ้าของลิขสิทธิ์เกม</span></div></footer>
@@ -143,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 // แก้ข้อมูลเกมตรงนี้ เพิ่มเกมใหม่ได้ทีละรายการ
-const GAME={name:"Harvest Moon: Friends of Mineral Town",region:"USA",code:"A4NE",size:8388608,crc:0x8E923168,patch:"patches/fomt-thai.bps",version:"v0.10",out:"Harvest Moon FoMT (ภาษาไทย).gba"};
+const GAME={name:"Harvest Moon: Friends of Mineral Town",region:"USA",code:"A4NE",size:8388608,crc:0x8E923168,patch:"patches/fomt-thai.bps",version:"v0.16",out:"Harvest Moon FoMT (ภาษาไทย).gba"};
 
 const $=id=>document.getElementById(id);
 const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
@@ -206,9 +226,27 @@ function zip(name,data){
   return new Blob([h,data,cd,e]);
 }
 
+async function unzipGba(z){
+  const v=new DataView(z.buffer,z.byteOffset,z.byteLength);let e=z.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error("ไฟล์ .zip เสียหาย ลองแตกไฟล์เองแล้วเลือกไฟล์ .gba แทน");
+  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
+  for(let k=0;k<n;k++){
+    const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=new TextDecoder().decode(z.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.gba$/i.test(name))continue;
+    const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),data=z.subarray(st,st+cs);
+    if(m===0)return data.slice();
+    if(m===8&&typeof DecompressionStream!=="undefined"){const r=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(r).arrayBuffer())}
+    throw new Error("เบราว์เซอร์นี้เปิดไฟล์ .zip นี้ไม่ได้ ลองแตกไฟล์เองแล้วเลือกไฟล์ .gba แทน");
+  }
+  throw new Error("ไม่พบไฟล์ .gba ในไฟล์ .zip นี้");
+}
+
 async function check(file){
   reset();fill(0);step("pick","done");step("check","run");say("กำลังตรวจไฟล์…");$("go").disabled=true;rom=null;
-  const u=new Uint8Array(await file.arrayBuffer());await tick();
+  let u=new Uint8Array(await file.arrayBuffer());await tick();
+  if(u[0]===0x50&&u[1]===0x4B){try{u=await unzipGba(u)}catch(e){step("check","bad");say(e.message,1);return}}
   const code=String.fromCharCode(...u.subarray(0xAC,0xB0)),c=crc32(u);
   if(c===GAME.crc){rom=u;step("check","done");fill(.15);say(`ไฟล์ถูกต้อง: ${GAME.name} (${GAME.region}) พร้อมแปลงแล้ว`);$("go").disabled=false;return}
   step("check","bad");
@@ -254,7 +292,6 @@ drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDe
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
 drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)check(f)});
-$("devpatch").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;devPatch={name:f.name,data:new Uint8Array(await f.arrayBuffer())};say(`ใช้แพตช์ทดสอบ: ${f.name}`)});
 
 window.claude?.use?.("downloads").then(d=>{downloads=d}).catch(()=>{});
 }
